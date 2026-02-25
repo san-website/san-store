@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>San Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--primary:#2563eb;
+--primary-dark:#1d4ed8;
+--bg:#f8fafc;
+--card:#ffffff;
+--text:#1e293b;
+--text-light:#64748b;
+--border:#e2e8f0;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+line-height:1.6;
+}
+
+.container{
+max-width:800px;
+margin:0 auto;
+padding:15px;
+}
+
+/* Header */
+.header{
+background:var(--card);
+border-bottom:1px solid var(--border);
+padding:15px 0;
+position:sticky;
+top:0;
+z-index:100;
+}
+
+.header-content{
+display:flex;
+align-items:center;
+justify-content:space-between;
+max-width:800px;
+margin:0 auto;
+padding:0 15px;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.logo img{
+width:40px;
+height:40px;
+object-fit:contain;
+}
+
+.logo-text h1{
+font-size:1.25rem;
+font-weight:700;
+}
+
+.status-bar{
+display:flex;
+align-items:center;
+gap:15px;
+font-size:0.875rem;
+}
+
+.clock{
+color:var(--text-light);
+font-weight:500;
+}
+
+.status{
+padding:4px 12px;
+border-radius:20px;
+font-size:0.75rem;
+font-weight:600;
+text-transform:uppercase;
+}
+
+.status.open{
+background:#dcfce7;
+color:#166534;
+}
+
+.status.closed{
+background:#fee2e2;
+color:#991b1b;
+}
+
+/* Banner 16:9 */
+.banner{
+margin:20px 0;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 4px 6px rgba(0,0,0,0.1);
+background:var(--dark-bg);
+}
+
+.banner-slider{
+position:relative;
+width:100%;
+aspect-ratio:16/9;
+max-height:280px;
+background:linear-gradient(135deg,#667eea,#764ba2);
+}
+
+.banner-slide{
+position:absolute;
+width:100%;
+height:100%;
+opacity:0;
+transition:opacity 0.5s ease;
+}
+
+.banner-slide.active{
+opacity:1;
+}
+
+.banner-slide img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+}
+
+.banner-dots{
+position:absolute;
+bottom:15px;
+left:50%;
+transform:translateX(-50%);
+display:flex;
+gap:8px;
+z-index:10;
+}
+
+.dot{
+width:8px;
+height:8px;
+border-radius:50%;
+background:rgba(255,255,255,0.5);
+cursor:pointer;
+transition:0.3s;
+}
+
+.dot.active{
+background:#fff;
+width:24px;
+border-radius:4px;
+}
+
+/* Search */
+.search-box{
+margin:20px 0;
+}
+
+.search-box input{
+width:100%;
+padding:14px 16px;
+border:1px solid var(--border);
+border-radius:10px;
+font-size:0.9375rem;
+outline:none;
+background:var(--card);
+}
+
+.search-box input:focus{
+border-color:var(--primary);
+}
+
+/* Categories */
+.section-title{
+font-size:0.75rem;
+font-weight:700;
+color:var(--text-light);
+text-transform:uppercase;
+letter-spacing:0.5px;
+margin-bottom:12px;
+padding:0 4px;
+}
+
+.category-list{
+display:flex;
+flex-direction:column;
+gap:10px;
+margin-bottom:20px;
+}
+
+.category-item{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:12px;
+overflow:hidden;
+}
+
+.category-header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:16px;
+cursor:pointer;
+transition:0.2s;
+}
+
+.category-header:hover{
+background:#f8fafc;
+}
+
+.category-info{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.category-icon{
+width:44px;
+height:44px;
+background:linear-gradient(135deg,#eff6ff,#dbeafe);
+border-radius:10px;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-shrink:0;
+}
+
+.category-icon svg{
+width:22px;
+height:22px;
+color:var(--primary);
+}
+
+.category-name{
+font-weight:600;
+font-size:0.9375rem;
+}
+
+.category-arrow{
+width:20px;
+height:20px;
+color:var(--text-light);
+transition:transform 0.3s;
+flex-shrink:0;
+}
+
+.category-item.active .category-arrow{
+transform:rotate(180deg);
+}
+
+/* Sub Categories */
+.subcategory-list{
+display:none;
+border-top:1px solid var(--border);
+}
+
+.category-item.active .subcategory-list{
+display:block;
+}
+
+.subcategory-item{
+border-bottom:1px solid var(--border);
+}
+
+.subcategory-item:last-child{
+border-bottom:none;
+}
+
+.subcategory-header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:14px 16px 14px 60px;
+cursor:pointer;
+background:#f8fafc;
+}
+
+.subcategory-header:hover{
+background:#f1f5f9;
+}
+
+.subcategory-name{
+font-size:0.875rem;
+font-weight:600;
+}
+
+.subcategory-arrow{
+width:18px;
+height:18px;
+color:var(--text-light);
+transition:transform 0.3s;
+}
+
+.subcategory-item.active .subcategory-arrow{
+transform:rotate(90deg);
+}
+
+/* Product List */
+.product-list{
+display:none;
+background:var(--bg);
+}
+
+.subcategory-item.active .product-list{
+display:block;
+}
+
+.service-label{
+padding:10px 16px 6px;
+font-size:0.6875rem;
+font-weight:700;
+color:var(--text-light);
+text-transform:uppercase;
+background:var(--bg);
+}
+
+.product-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:8px;
+padding:0 12px 12px;
+}
+
+.product-card{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:8px;
+padding:14px;
+cursor:pointer;
+transition:all 0.2s;
+text-align:center;
+}
+
+.product-card:hover{
+border-color:var(--primary);
+transform:translateY(-2px);
+box-shadow:0 4px 12px rgba(37,99,235,0.15);
+}
+
+.product-name{
+font-size:0.8125rem;
+color:var(--text);
+margin-bottom:6px;
+font-weight:500;
+}
+
+.product-price{
+font-size:0.9375rem;
+font-weight:700;
+color:var(--primary);
+}
+
+.product-desc{
+font-size:0.6875rem;
+color:var(--text-light);
+margin-top:4px;
+}
+
+/* Direct Items */
+.direct-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:8px;
+padding:12px;
+background:var(--bg);
+}
+
+/* Footer Section */
+.footer-section{
+margin-top:30px;
+padding-top:20px;
+border-top:2px solid var(--border);
+}
+
+.footer-title{
+font-size:0.875rem;
+font-weight:700;
+color:var(--text-light);
+text-transform:uppercase;
+margin-bottom:15px;
+text-align:center;
+}
+
+.wa-admin-section{
+margin-bottom:20px;
+}
+
+.wa-admin-title{
+font-size:0.8125rem;
+font-weight:600;
+color:var(--text-light);
+margin-bottom:10px;
+text-align:center;
+}
+
+.wa-buttons{
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+.wa-btn{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+padding:14px;
+background:#25d366;
+color:#fff;
+text-decoration:none;
+border-radius:10px;
+font-weight:600;
+font-size:0.9375rem;
+}
+
+.wa-btn.secondary{
+background:#128c7e;
+}
+
+.testimonial-section{
+margin-bottom:20px;
+}
+
+.testimonial-btn{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+padding:14px;
+background:var(--card);
+color:var(--text);
+text-decoration:none;
+border:2px solid var(--border);
+border-radius:10px;
+font-weight:600;
+font-size:0.9375rem;
+}
+
+.info-footer{
+text-align:center;
+padding:20px;
+background:var(--card);
+border-radius:10px;
+border:1px solid var(--border);
+}
+
+.info-footer p{
+color:var(--text-light);
+font-size:0.8125rem;
+margin-bottom:4px;
+}
+
+/* Modal */
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.6);
+z-index:200;
+padding:20px;
+align-items:center;
+justify-content:center;
+}
+
+.modal.active{
+display:flex;
+}
+
+.modal-content{
+background:var(--card);
+border-radius:16px;
+width:100%;
+max-width:420px;
+max-height:90vh;
+overflow:hidden;
+}
+
+.modal-header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:20px;
+border-bottom:1px solid var(--border);
+background:#f8fafc;
+}
+
+.modal-title{
+font-weight:700;
+font-size:1.0625rem;
+}
+
+.modal-close{
+width:36px;
+height:36px;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+border-radius:8px;
+background:var(--bg);
+border:none;
+}
+
+.modal-body{
+padding:20px;
+overflow-y:auto;
+max-height:70vh;
+}
+
+.order-summary{
+background:var(--bg);
+padding:16px;
+border-radius:10px;
+margin-bottom:20px;
+border:1px solid var(--border);
+}
+
+.order-summary p{
+font-size:0.875rem;
+color:var(--text-light);
+margin-bottom:8px;
+display:flex;
+justify-content:space-between;
+}
+
+.order-summary strong{
+color:var(--primary);
+}
+
+.order-detail{
+margin-bottom:16px;
+}
+
+.order-detail label{
+display:block;
+font-size:0.8125rem;
+font-weight:600;
+margin-bottom:6px;
+}
+
+.order-detail input{
+width:100%;
+padding:12px 14px;
+border:1px solid var(--border);
+border-radius:8px;
+font-size:0.9375rem;
+outline:none;
+}
+
+.script-selection{
+margin-bottom:16px;
+}
+
+.script-selection label{
+display:block;
+font-size:0.8125rem;
+font-weight:600;
+margin-bottom:10px;
+}
+
+.script-options{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:8px;
+}
+
+.script-option{
+padding:12px;
+border:2px solid var(--border);
+border-radius:8px;
+text-align:center;
+cursor:pointer;
+font-size:0.875rem;
+background:var(--card);
+}
+
+.script-option.selected{
+border-color:var(--primary);
+background:#eff6ff;
+color:var(--primary);
+font-weight:600;
+}
+
+.btn-order{
+width:100%;
+padding:14px;
+background:var(--primary);
+color:#fff;
+border:none;
+border-radius:8px;
+font-weight:700;
+font-size:1rem;
+cursor:pointer;
+margin-top:10px;
+}
+
+/* Responsive */
+@media(min-width:640px){
+.product-grid,
+.direct-grid{
+grid-template-columns:repeat(3,1fr);
+}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+<div class="header-content">
+<div class="logo">
+<img src="logo.png" alt="San Store" onerror="this.style.display='none'">
+<div class="logo-text">
+<h1>San Store</h1>
+</div>
+</div>
+<div class="status-bar">
+<span class="clock" id="clock">--:--</span>
+<span class="status" id="status">Loading</span>
+</div>
+</div>
+</div>
+
+<div class="container">
+
+<!-- Banner -->
+<div class="banner">
+<div class="banner-slider" id="bannerSlider">
+<div class="banner-slide active">
+<img src="banner1.png" alt="Banner 1">
+</div>
+<div class="banner-slide">
+<img src="banner2.png" alt="Banner 2">
+</div>
+<div class="banner-dots">
+<span class="dot active" onclick="goToSlide(0)"></span>
+<span class="dot" onclick="goToSlide(1)"></span>
+</div>
+</div>
+</div>
+
+<!-- Search -->
+<div class="search-box">
+<input type="text" id="searchInput" placeholder="Cari produk..." onkeyup="searchProducts()">
+</div>
+
+<!-- Categories -->
+<p class="section-title">Katalog Produk</p>
+<div class="category-list" id="categoryList">
+
+<!-- Suntik Sosmed -->
+<div class="category-item" data-category="suntik">
+<div class="category-header" onclick="toggleCategory(this)">
+<div class="category-info">
+<div class="category-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+<circle cx="9" cy="7" r="4"></circle>
+<path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+<path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+</svg>
+</div>
+<span class="category-name">Suntik Sosmed</span>
+</div>
+<svg class="category-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+</div>
+<div class="subcategory-list" id="suntik-sub"></div>
+</div>
+
+<!-- Panel Pterodactyl -->
+<div class="category-item" data-category="panel">
+<div class="category-header" onclick="toggleCategory(this)">
+<div class="category-info">
+<div class="category-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+<line x1="8" y1="21" x2="16" y2="21"></line>
+<line x1="12" y1="17" x2="12" y2="21"></line>
+</svg>
+</div>
+<span class="category-name">Panel Pterodactyl</span>
+</div>
+<svg class="category-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+</div>
+<div class="subcategory-list">
+<div class="direct-grid" id="panel-items"></div>
+</div>
+</div>
+
+<!-- Jadi Bot WhatsApp -->
+<div class="category-item" data-category="jadibot">
+<div class="category-header" onclick="toggleCategory(this)">
+<div class="category-info">
+<div class="category-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+</svg>
+</div>
+<span class="category-name">Jadi Bot WhatsApp</span>
+</div>
+<svg class="category-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+</div>
+<div class="subcategory-list">
+<div class="direct-grid" id="jadibot-items"></div>
+</div>
+</div>
+
+<!-- Sewa Bot -->
+<div class="category-item" data-category="bot">
+<div class="category-header" onclick="toggleCategory(this)">
+<div class="category-info">
+<div class="category-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" y1="19" x2="12" y2="22"></line>
+</svg>
+</div>
+<span class="category-name">Sewa Bot WhatsApp</span>
+</div>
+<svg class="category-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+</div>
+<div class="subcategory-list">
+<div class="direct-grid" id="bot-items"></div>
+</div>
+</div>
+
+<!-- Nokos -->
+<div class="category-item" data-category="nokos">
+<div class="category-header" onclick="toggleCategory(this)">
+<div class="category-info">
+<div class="category-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+</svg>
+</div>
+<span class="category-name">Nokos (Nomor Kosong)</span>
+</div>
+<svg class="category-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+</div>
+<div class="subcategory-list">
+<div style="padding:10px 16px;font-size:0.75rem;font-weight:700;color:var(--text-light);background:var(--bg);">ASIA (Rp 10.000)</div>
+<div class="direct-grid" id="nokos-asia-items"></div>
+<div style="padding:10px 16px;font-size:0.75rem;font-weight:700;color:var(--text-light);background:var(--bg);">TIMUR TENGAH & LAINNYA (Rp 15.000)</div>
+<div class="direct-grid" id="nokos-timur-items"></div>
+</div>
+</div>
+
+<!-- Premium Apps -->
+<div class="category-item" data-category="premium">
+<div class="category-header" onclick="toggleCategory(this)">
+<div class="category-info">
+<div class="category-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+<line x1="9" y1="9" x2="15" y2="9"></line>
+<line x1="9" y1="15" x2="15" y2="15"></line>
+</svg>
+</div>
+<span class="category-name">Aplikasi Premium</span>
+</div>
+<svg class="category-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+</div>
+<div class="subcategory-list">
+<div class="direct-grid" id="premium-items"></div>
+</div>
+</div>
+
+<!-- Logo -->
+<div class="category-item" data-category="logo">
+<div class="category-header" onclick="toggleCategory(this)">
+<div class="category-info">
+<div class="category-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<circle cx="12" cy="12" r="10"></circle>
+<path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+<line x1="9" y1="9" x2="9.01" y2="9"></line>
+<line x1="15" y1="9" x2="15.01" y2="9"></line>
+</svg>
+</div>
+<span class="category-name">Jasa Logo</span>
+</div>
+<svg class="category-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+</div>
+<div class="subcategory-list">
+<div class="direct-grid" id="logo-items"></div>
+</div>
+</div>
+
+</div>
+
+<!-- Footer -->
+<div class="footer-section">
+<div class="wa-admin-section">
+<p class="wa-admin-title">Hubungi Admin</p>
+<div class="wa-buttons">
+<a href="https://wa.me/6285896011259" class="wa-btn" target="_blank">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+<path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.33 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21h.05c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2z"/>
+</svg>
+Admin 1 (Fast Respon)
+</a>
+<a href="https://wa.me/6285693427044" class="wa-btn secondary" target="_blank">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+<path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.33 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21h.05c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2z"/>
+</svg>
+Admin 2 (Backup)
+</a>
+</div>
+</div>
+
+<div class="testimonial-section">
+<a href="https://whatsapp.com/channel/0029Vb7ZF2n6GcGMm0Hff907" class="testimonial-btn" target="_blank">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+</svg>
+Lihat Testimoni Pelanggan
+</a>
+</div>
+
+<div class="info-footer">
+<p><strong>San Store</strong> — Digital Market Terpercaya</p>
+<p>Jam Operasional: 12:00 - 22:30 WIB</p>
+<p>Pembayaran via QRIS</p>
+</div>
+</div>
+
+</div>
+
+<!-- Modal -->
+<div class="modal" id="orderModal">
+<div class="modal-content">
+<div class="modal-header">
+<span class="modal-title">Detail Pesanan</span>
+<button class="modal-close" onclick="closeModal()">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+</button>
+</div>
+<div class="modal-body">
+<div class="order-summary" id="orderSummary"></div>
+<div id="dynamicInput"></div>
+<div id="scriptSelection" style="display:none;">
+<div class="script-selection">
+<label>Pilih Script Bot</label>
+<div class="script-options">
+<button type="button" class="script-option" onclick="selectScript('MD')">MD</button>
+<button type="button" class="script-option" onclick="selectScript('Store')">Store</button>
+<button type="button" class="script-option" onclick="selectScript('JPM')">JPM</button>
+<button type="button" class="script-option" onclick="selectScript('Bug')">Bug</button>
+<button type="button" class="script-option" onclick="selectScript('Custom')" style="grid-column:span 2;">Kirim Script Sendiri</button>
+</div>
+</div>
+</div>
+<button type="button" class="btn-order" onclick="submitOrder()">Pesan via WhatsApp</button>
+</div>
+</div>
+</div>
+
+<script>
+// Data
+const WA_ADMIN_1="6285896011259";
+const WA_ADMIN_2="6285693427044";
+
+const dataPanel=[
+{gb:"1GB",p:"500"},
+{gb:"2GB",p:"1k"},
+{gb:"3GB",p:"2k"},
+{gb:"4GB",p:"2,5k"},
+{gb:"5GB",p:"3k"},
+{gb:"6GB",p:"4k"},
+{gb:"7GB",p:"5k"},
+{gb:"Unlimited (No Garansi)",p:"7k"},
+{gb:"Unlimited (Garansi 1x)",p:"10k"}
+];
+
+const dataJadiBot=[
+{gb:"5GB + Script",p:"7k"},
+{gb:"6GB + Script",p:"7,5k"},
+{gb:"7GB + Script",p:"8k"},
+{gb:"Unlimited + Script",p:"10k"}
+];
+
+const dataSuntik={
+TikTok:{
+"Followers Non Indo":["100","200","300","400","500"],
+"Followers Indo":["100","200","300","400","500","1000"],
+"Likes":["1000","5000","10000","15000","30000","50000"],
+"Views":["10000","20000","30000","40000","50000"]
+},
+Instagram:{
+"Followers Indo":["100","200","300","400","500"],
+"Followers Non Indo":["100","200","300","400","500"],
+"Likes":["100","200","300","400","500"],
+"Views":["100K","200K","300K","400K","500K"]
+},
+"Twitter/X":{
+"Followers":["100","200","300","400","500"],
+"Likes":["100","200","300","400","500"]
+},
+"WA Channel":{
+"Pengikut":["100","200","300","400","500","1000"]
+},
+YouTube:{
+"Subscriber":["100","200","500"],
+"Likes":["1000","2000","3000","4000","5000"],
+"Views":["1000","2000","3000","4000","5000"]
+},
+Facebook:{
+"Followers":["1000","2000","3000","4000","5000","6000","7000","8000","9000","10000"]
+},
+Roblox:{
+"Followers":["100","200","300","400","500","600","700","800","900","1000"]
+}
+};
+
+const hargaSuntik={
+"TikTok":{
+"Followers Non Indo":{"100":"3k","200":"6k","300":"12k","400":"20k","500":"25k"},
+"Followers Indo":{"100":"10k","200":"20k","300":"30k","400":"40k","500":"50k","1000":"100k"},
+"Likes":{"1000":"3k","5000":"5k","10000":"8k","15000":"10k","30000":"15k","50000":"30k"},
+"Views":{"10000":"3.3k","20000":"4k","30000":"5k","40000":"7k","50000":"9k"}
+},
+"Instagram":{
+"Followers Indo":{"100":"5k","200":"7k","300":"10k","400":"15k","500":"19k"},
+"Followers Non Indo":{"100":"3k","200":"5k","300":"7k","400":"10k","500":"15k"},
+"Likes":{"100":"5k","200":"9k","300":"16k","400":"18k","500":"25k"},
+"Views":{"100K":"3.5k","200K":"5.5k","300K":"7.5k","400K":"9k","500K":"10k"}
+},
+"Twitter/X":{
+"Followers":{"100":"3k","200":"6k","300":"12k","400":"15k","500":"20k"},
+"Likes":{"100":"2.5k","200":"4k","300":"5.5k","400":"7.5k","500":"9k"}
+},
+"WA Channel":{
+"Pengikut":{"100":"7k","200":"16k","300":"18k","400":"25k","500":"35k","1000":"65k"}
+},
+"YouTube":{
+"Subscriber":{"100":"35k","200":"65k","500":"160k"},
+"Likes":{"1000":"5k","2000":"10k","3000":"14k","4000":"18k","5000":"22k"},
+"Views":{"1000":"10k","2000":"20k","3000":"30k","4000":"40k","5000":"50k"}
+},
+"Facebook":{
+"Followers":{"1000":"5k","2000":"10k","3000":"15k","4000":"20k","5000":"25k","6000":"30k","7000":"35k","8000":"40k","9000":"45k","10000":"50k"}
+},
+"Roblox":{
+"Followers":{"100":"10k","200":"20k","300":"30k","400":"40k","500":"50k","600":"60k","700":"70k","800":"80k","900":"90k","1000":"100k"}
+}
+};
+
+const nokosAsia=[
+{n:"Indonesia",p:"6,5k"},
+{n:"Malaysia",p:"10k"},
+{n:"Thailand",p:"10k"},
+{n:"Filipina",p:"10k"},
+{n:"Vietnam",p:"10k"},
+{n:"Singapura",p:"10k"},
+{n:"India",p:"10k"},
+{n:"Kamboja",p:"10k"},
+{n:"Laos",p:"10k"},
+{n:"Myanmar",p:"10k"}
+];
+
+const nokosTimur=[
+{n:"Japan",p:"15k"},
+{n:"China",p:"15k"},
+{n:"Korea Selatan",p:"15k"},
+{n:"Korea Utara",p:"15k"},
+{n:"Taiwan",p:"15k"},
+{n:"Hongkong",p:"15k"},
+{n:"Mongolia",p:"15k"},
+{n:"Turki",p:"15k"},
+{n:"Arab Saudi",p:"15k"},
+{n:"UAE",p:"15k"},
+{n:"Qatar",p:"15k"},
+{n:"Kuwait",p:"15k"},
+{n:"Bahrain",p:"15k"},
+{n:"Oman",p:"15k"},
+{n:"Yaman",p:"15k"},
+{n:"Irak",p:"15k"},
+{n:"Iran",p:"15k"},
+{n:"Suriah",p:"15k"},
+{n:"Lebanon",p:"15k"},
+{n:"Jordan",p:"15k"},
+{n:"Israel",p:"15k"},
+{n:"Palestina",p:"15k"}
+];
+
+const dataLain={
+premium:[
+{n:"Alight Motion 1 Tahun",p:"10k"},
+{n:"CapCut 1 Tahun",p:"15k"},
+{n:"APK Auto SV",p:"Chat Admin"},
+{n:"Generate Fake KTP",p:"Chat Admin"},
+{n:"APK QR No KTP",p:"Chat Admin"}
+],
+bot:[
+{n:"Bot Jaga Grup 1 Bulan",p:"10k"},
+{n:"Bot Jaga Grup 1 Tahun",p:"96k"}
+],
+logo:[
+{n:"Jasa Logo JB",p:"Chat Admin"}
+]
+};
+
+let currentOrder={};
+let currentAdmin=WA_ADMIN_1;
+let selectedScript="";
+
+// Generate content
+function init(){
+generatePanel();
+generateJadiBot();
+generateSuntik();
+generateNokos();
+generateLainnya();
+startClock();
+startBanner();
+}
+
+function generatePanel(){
+const el=document.getElementById('panel-items');
+if(!el)return;
+el.innerHTML=dataPanel.map(item=>`
+<div class="product-card" onclick='openOrder("panel","${item.gb}","","","${item.p}")'>
+<div class="product-name">Panel ${item.gb}</div>
+<div class="product-price">Rp ${item.p}</div>
+</div>
+`).join('');
+}
+
+function generateJadiBot(){
+const el=document.getElementById('jadibot-items');
+if(!el)return;
+el.innerHTML=dataJadiBot.map(item=>`
+<div class="product-card" onclick='openOrder("jadibot","${item.gb}","","","${item.p}")'>
+<div class="product-name">${item.gb}</div>
+<div class="product-price">Rp ${item.p}</div>
+</div>
+`).join('');
+}
+
+function generateSuntik(){
+const el=document.getElementById('suntik-sub');
+if(!el)return;
+let html='';
+for(const[platform,services]of Object.entries(dataSuntik)){
+html+=`<div class="subcategory-item">`;
+html+=`<div class="subcategory-header" onclick="toggleSubcategory(this)">`;
+html+=`<span class="subcategory-name">${platform}</span>`;
+html+=`<svg class="subcategory-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>`;
+html+=`</div>`;
+html+=`<div class="product-list">`;
+for(const[service,items]of Object.entries(services)){
+html+=`<div class="service-label">${service}</div>`;
+html+=`<div class="product-grid">`;
+items.forEach(item=>{
+const price=hargaSuntik[platform][service][item];
+html+=`<div class="product-card" onclick='openOrder("suntik","${platform}","${service}","${item}","${price}")'>`;
+html+=`<div class="product-name">${item}</div>`;
+html+=`<div class="product-price">Rp ${price}</div>`;
+html+=`</div>`;
+});
+html+=`</div>`;
+}
+html+=`</div></div>`;
+}
+el.innerHTML=html;
+}
+
+function generateNokos(){
+const asiaEl=document.getElementById('nokos-asia-items');
+const timurEl=document.getElementById('nokos-timur-items');
+if(asiaEl){
+asiaEl.innerHTML=nokosAsia.map(item=>`
+<div class="product-card" onclick='openOrder("nokos","${item.n}","","","${item.p}")'>
+<div class="product-name">${item.n}</div>
+<div class="product-price">Rp ${item.p}</div>
+</div>
+`).join('');
+}
+if(timurEl){
+timurEl.innerHTML=nokosTimur.map(item=>`
+<div class="product-card" onclick='openOrder("nokos","${item.n}","","","${item.p}")'>
+<div class="product-name">${item.n}</div>
+<div class="product-price">Rp ${item.p}</div>
+</div>
+`).join('');
+}
+}
+
+function generateLainnya(){
+for(const[key,items]of Object.entries(dataLain)){
+const el=document.getElementById(`${key}-items`);
+if(el){
+el.innerHTML=items.map(item=>`
+<div class="product-card" onclick='openOrder("${key}","${item.n}","","","${item.p}")'>
+<div class="product-name">${item.n}</div>
+<div class="product-price">Rp ${item.p}</div>
+</div>
+`).join('');
+}
+}
+}
+
+// Toggle functions
+function toggleCategory(header){
+const item=header.parentElement;
+const isActive=item.classList.contains('active');
+document.querySelectorAll('.category-item').forEach(el=>{
+if(el!==item)el.classList.remove('active');
+});
+item.classList.toggle('active');
+}
+
+function toggleSubcategory(header){
+const item=header.parentElement;
+const isActive=item.classList.contains('active');
+const siblings=item.parentElement.querySelectorAll('.subcategory-item');
+siblings.forEach(el=>{
+if(el!==item)el.classList.remove('active');
+});
+item.classList.toggle('active');
+}
+
+// Modal functions
+function openOrder(category,platform,service,item,price){
+currentOrder={category,platform,service,item,price};
+selectedScript="";
+currentAdmin=Math.random()>0.5?WA_ADMIN_2:WA_ADMIN_1;
+
+const modal=document.getElementById('orderModal');
+const summary=document.getElementById('orderSummary');
+const dynamicInput=document.getElementById('dynamicInput');
+const scriptSelection=document.getElementById('scriptSelection');
+
+// Reset
+document.querySelectorAll('.script-option').forEach(el=>el.classList.remove('selected'));
+if(scriptSelection)scriptSelection.style.display='none';
+
+let detailHTML='';
+let inputHTML='';
+
+if(category==='suntik'){
+detailHTML=`<p><span>Platform:</span> <strong>${platform}</strong></p>
+<p><span>Layanan:</span> <strong>${service}</strong></p>
+<p><span>Jumlah:</span> <strong>${item}</strong></p>
+<p><span>Harga:</span> <strong style="color:var(--primary)">Rp ${price}</strong></p>`;
+inputHTML=`<div class="order-detail">
+<label>Link Akun Sosmed</label>
+<input type="text" id="targetInput" placeholder="https://tiktok.com/@username">
+</div>`;
+}else if(category==='panel'){
+detailHTML=`<p><span>Produk:</span> <strong>Panel ${platform}</strong></p>
+<p><span>Harga:</span> <strong style="color:var(--primary)">Rp ${price}</strong></p>`;
+inputHTML=`<div class="order-detail">
+<label>Nama Panel</label>
+<input type="text" id="targetInput" placeholder="Masukkan nama panel">
+</div>`;
+}else if(category==='jadibot'){
+detailHTML=`<p><span>Produk:</span> <strong>Jadi Bot ${platform}</strong></p>
+<p><span>Harga:</span> <strong style="color:var(--primary)">Rp ${price}</strong></p>`;
+if(scriptSelection)scriptSelection.style.display='block';
+inputHTML=`<div class="order-detail">
+<label>Nomor WhatsApp (Kode Perangkat)</label>
+<input type="text" id="targetInput" placeholder="6285xxxxxxxx">
+</div>`;
+}else{
+detailHTML=`<p><span>Kategori:</span> <strong>${category.toUpperCase()}</strong></p>
+<p><span>Produk:</span> <strong>${platform}</strong></p>
+<p><span>Harga:</span> <strong style="color:var(--primary)">Rp ${price}</strong></p>`;
+inputHTML=`<div class="order-detail">
+<label>Keterangan</label>
+<input type="text" id="targetInput" placeholder="Masukkan detail pesanan">
+</div>`;
+}
+
+summary.innerHTML=detailHTML;
+dynamicInput.innerHTML=inputHTML;
+modal.classList.add('active');
+}
+
+function closeModal(){
+const modal=document.getElementById('orderModal');
+if(modal)modal.classList.remove('active');
+selectedScript="";
+}
+
+function selectScript(script){
+selectedScript=script;
+document.querySelectorAll('.script-option').forEach(el=>{
+el.classList.remove('selected');
+if(el.textContent.includes(script)||(script==='Custom'&&el.textContent.includes('Sendiri'))){
+el.classList.add('selected');
+}
+});
+}
+
+function submitOrder(){
+const targetInput=document.getElementById('targetInput');
+const target=targetInput?targetInput.value.trim():"";
+
+if(!target){
+alert('Harap isi field yang diperlukan');
+return;
+}
+
+if(currentOrder.category==='jadibot'&&!selectedScript){
+alert('Pilih script bot terlebih dahulu');
+return;
+}
+
+let text='*SAN STORE - ORDER*%0A%0A';
+
+if(currentOrder.category==='suntik'){
+text+=`Kategori: Suntik Sosmed%0A`;
+text+=`Platform: ${currentOrder.platform}%0A`;
+text+=`Layanan: ${currentOrder.service}%0A`;
+text+=`Jumlah: ${currentOrder.item}%0A`;
+text+=`Link: ${target}%0A`;
+}else if(currentOrder.category==='panel'){
+text+=`Kategori: Panel Pterodactyl%0A`;
+text+=`Panel: ${currentOrder.platform}%0A`;
+text+=`Nama Panel: ${target}%0A`;
+}else if(currentOrder.category==='jadibot'){
+text+=`Kategori: Jadi Bot WhatsApp%0A`;
+text+=`Paket: ${currentOrder.platform}%0A`;
+text+=`Script: ${selectedScript}%0A`;
+text+=`Nomor: ${target}%0A`;
+}else{
+text+=`Kategori: ${currentOrder.category.toUpperCase()}%0A`;
+text+=`Produk: ${currentOrder.platform}%0A`;
+text+=`Keterangan: ${target}%0A`;
+}
+
+text+=`Harga: Rp ${currentOrder.price}%0A%0A`;
+text+='Pembayaran: QRIS%0A';
+text+='Jam: 12:00-22:30 WIB';
+
+window.open(`https://wa.me/${currentAdmin}?text=${text}`,'_blank');
+closeModal();
+}
+
+// Search
+function searchProducts(){
+const input=document.getElementById('searchInput');
+if(!input)return;
+const query=input.value.toLowerCase().trim();
+const cards=document.querySelectorAll('.product-card');
+
+if(query===''){
+document.querySelectorAll('.category-item, .subcategory-item').forEach(el=>el.classList.remove('active'));
+cards.forEach(card=>card.style.display='block');
+return;
+}
+
+cards.forEach(card=>{
+const text=card.textContent.toLowerCase();
+const match=text.includes(query);
+card.style.display=match?'block':'none';
+if(match){
+let parent=card.closest('.subcategory-item');
+if(parent){
+parent.classList.add('active');
+const cat=parent.closest('.category-item');
+if(cat)cat.classList.add('active');
+}else{
+const cat=card.closest('.category-item');
+if(cat)cat.classList.add('active');
+}
+}
+});
+}
+
+// Clock
+function startClock(){
+function update(){
+const now=new Date();
+const time=now.toLocaleTimeString('id-ID',{timeZone:'Asia/Jakarta',hour12:false,hour:'2-digit',minute:'2-digit'});
+const hour=parseInt(now.toLocaleTimeString('id-ID',{timeZone:'Asia/Jakarta',hour12:false,hour:'2-digit'}));
+const minute=parseInt(now.toLocaleTimeString('id-ID',{timeZone:'Asia/Jakarta',minute:'2-digit'}));
+const clockEl=document.getElementById('clock');
+const statusEl=document.getElementById('status');
+if(clockEl)clockEl.textContent=time;
+if(statusEl){
+if((hour>=12&&hour<22)||(hour===22&&minute<=30)){
+statusEl.textContent='BUKA';
+statusEl.className='status open';
+}else{
+statusEl.textContent='TUTUP';
+statusEl.className='status closed';
+}
+}
+}
+update();
+setInterval(update,1000);
+}
+
+// Banner
+function startBanner(){
+let current=0;
+const slides=document.querySelectorAll('.banner-slide');
+const dots=document.querySelectorAll('.dot');
+if(slides.length===0)return;
+
+window.goToSlide=function(index){
+slides.forEach((s,i)=>s.classList.toggle('active',i===index));
+dots.forEach((d,i)=>d.classList.toggle('active',i===index));
+current=index;
+};
+
+setInterval(()=>{
+current=(current+1)%slides.length;
+window.goToSlide(current);
+},5000);
+}
+
+// Close modal on outside click
+document.getElementById('orderModal').addEventListener('click',function(e){
+if(e.target===this)closeModal();
+});
+
+// Initialize
+document.addEventListener('DOMContentLoaded',init);
+</script>
+
+</body>
+</html>
